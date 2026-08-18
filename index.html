@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MacroPulse</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#15263b;--muted:#718198;--line:#e2e9f1;--blue:#2d78ee;--green:#169c76;--red:#e15870;--amber:#e99b38;--shadow:0 8px 24px rgba(28,58,91,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans TC",sans-serif}
+.wrap{max-width:1350px;margin:auto;padding:26px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#337fb8}h1{margin:5px 0;font-size:28px}h2{font-size:18px;margin:5px 0}.status{background:#eaf8f3;color:#148462;padding:8px 12px;border-radius:20px;font-size:11px}
+.note{margin:14px 0 16px;background:#eef6ff;border:1px solid #d6e8f9;border-radius:10px;padding:11px 13px;color:#4f6e8c;font-size:11px;line-height:1.55}
+.market-links{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}.market-link{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid var(--line);border-radius:999px;padding:8px 11px;box-shadow:var(--shadow);font-size:10px;font-weight:700;color:#345f85;text-decoration:none;transition:.15s}.market-link:hover{transform:translateY(-1px);border-color:#b9cede;background:#f9fcff}.market-link small{font-size:8px;color:var(--muted);font-weight:400}
+.section{margin-top:23px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.country{cursor:pointer}.country:hover{border-color:#bfd1e2}.head{display:flex;justify-content:space-between;gap:8px}.flag{font-size:23px}.value{font-size:20px;font-weight:900;margin:7px 0}.small{font-size:9px;color:var(--muted)}.minigrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.mini{background:#f8fbff;border:1px solid var(--line);border-radius:9px;padding:9px}.mini small{display:block;font-size:8px;color:var(--muted)}.mini b{font-size:12px}.summary{font-size:9px;color:var(--muted);line-height:1.55;margin-top:9px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.row{display:grid;grid-template-columns:85px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}.row:last-child{border:0}.row b{font-size:11px}.row p{font-size:9px;color:var(--muted);margin:3px 0;line-height:1.5}.tag{font-size:8px;background:#eff4f8;padding:4px 6px;border-radius:5px}.source{color:#2770aa;text-decoration:none}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}.tabs button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;cursor:pointer}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:#f9fbfe;border:1px solid var(--line);border-radius:10px;padding:12px}.metric .big{font-size:18px;font-weight:900;margin:5px 0}.compare{font-size:9px;color:var(--muted);line-height:1.6}.buttons{display:flex;gap:5px;margin-top:9px}.buttons a,.buttons button{border:1px solid var(--line);background:#fff;color:#376a96;border-radius:7px;padding:6px 8px;font-size:8px;cursor:pointer;text-decoration:none}.empty{background:#fff;border:1px dashed #c8d4df;border-radius:12px;padding:25px;text-align:center;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(6,21,38,.5);display:none;align-items:center;justify-content:center;padding:20px}.modal.on{display:flex}.modal-card{width:min(850px,96vw);background:#fff;border-radius:16px;padding:20px}.chart{height:240px;display:flex;align-items:flex-end;gap:7px;border-bottom:1px solid var(--line);padding:20px 4px 4px}.bar{flex:1;background:linear-gradient(180deg,#4d89ff,#55cfa5);border-radius:6px 6px 0 0}
+@media(max-width:1050px){.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.grid,.metrics,.two{grid-template-columns:1fr}.wrap{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div><div class="eyebrow">GLOBAL MACRO DASHBOARD</div><h1>MacroPulse</h1></div><span id="status" class="status">讀取中</span></div>
+<div class="note">MacroPulse 專注總經資料、央行政策、重大事件與新聞。股價與匯率不在本站維護即時報價，改以快捷標籤連到外部行情網站，降低資料失真與更新失敗風險。</div>
+
+<div class="market-links">
+<a class="market-link" href="https://finance.yahoo.com/quote/%5ETWII/" target="_blank">🇹🇼 台股 <small>TAIEX ↗</small></a>
+<a class="market-link" href="https://finance.yahoo.com/quote/%5EGSPC/" target="_blank">🇺🇸 美股 <small>S&P 500 ↗</small></a>
+<a class="market-link" href="https://finance.yahoo.com/quote/%5ESTOXX/" target="_blank">🇪🇺 歐股 <small>STOXX ↗</small></a>
+<a class="market-link" href="https://finance.yahoo.com/quote/000300.SS/" target="_blank">🇨🇳 中國股市 <small>CSI 300 ↗</small></a>
+<a class="market-link" href="https://finance.yahoo.com/quote/%5EN225/" target="_blank">🇯🇵 日股 <small>Nikkei ↗</small></a>
+<a class="market-link" href="https://finance.yahoo.com/quote/%5EKS11/" target="_blank">🇰🇷 韓股 <small>KOSPI ↗</small></a>
+<a class="market-link" href="https://finance.yahoo.com/quote/TWD=X/" target="_blank">💱 USD/TWD <small>匯率 ↗</small></a>
+<a class="market-link" href="https://finance.yahoo.com/quote/EURUSD=X/" target="_blank">💱 EUR/USD <small>匯率 ↗</small></a>
+<a class="market-link" href="https://finance.yahoo.com/quote/JPY=X/" target="_blank">💱 USD/JPY <small>匯率 ↗</small></a>
+<a class="market-link" href="https://finance.yahoo.com/quote/CNY=X/" target="_blank">💱 USD/CNY <small>匯率 ↗</small></a>
+<a class="market-link" href="https://finance.yahoo.com/quote/KRW=X/" target="_blank">💱 USD/KRW <small>匯率 ↗</small></a>
+<a class="market-link" href="https://finance.yahoo.com/quote/DX-Y.NYB/" target="_blank">💵 DXY <small>美元指數 ↗</small></a>
+</div>
+
+<div class="section"><h2>六大市場總經情勢</h2><div id="countries" class="grid"></div></div>
+<div class="section"><h2>各國核心數據</h2><div id="tabs" class="tabs"></div><div id="detail"></div></div>
+<div class="two"><div class="card"><h2>重大事件</h2><div id="events"></div></div><div class="card"><h2>最新新聞</h2><div id="news"></div></div></div>
+</div>
+
+<div id="modal" class="modal"><div class="modal-card"><button onclick="closeModal()" style="float:right">✕</button><h2 id="mt"></h2><div id="chart"></div><p id="mi" class="small"></p></div></div>
+
+<script>
+let D; const v=x=>x??"—";
+function render(){
+document.getElementById("status").textContent=D.status==="ok"?"更新 "+new Date(D.generated_at).toLocaleString("zh-TW"):"等待第一次更新";
+let cs=Object.values(D.countries||{});
+document.getElementById("countries").innerHTML=cs.map(c=>`<div class="card country" onclick="country('${c.code}')"><div class=head><b>${c.flag} ${c.name}</b><span class=small>${c.source_mode}</span></div><div class=value>${v(c.policy)}</div><div class=small>政策利率</div><div class=minigrid>${(c.metrics||[]).slice(0,4).map(m=>`<div class=mini><small>${m.label}</small><b>${v(m.value)}</b></div>`).join("")}</div><div class=summary>${c.summary||""}</div></div>`).join("")||"<div class=empty>等待總經資料</div>";
+document.getElementById("tabs").innerHTML=cs.map(c=>`<button onclick="country('${c.code}')">${c.flag} ${c.name}</button>`).join(""); if(cs.length)country(cs[0].code);
+document.getElementById("events").innerHTML=(D.events||[]).map(e=>`<div class=row><span class=small>${e.date}</span><div><b>${e.country} ${e.title}</b><p>${e.note}</p></div><a class="tag source" href="${e.source_url}" target=_blank>官方 ↗</a></div>`).join("");
+document.getElementById("news").innerHTML=(D.news||[]).slice(0,12).map(n=>`<div class=row><span class=small>${v(n.date)}</span><div><a class=source href="${n.url}" target=_blank><b>${n.title}</b></a><p>${v(n.domain)}</p></div><span class=tag>News</span></div>`).join("")||"等待新聞";
+}
+function country(code){
+let c=D.countries[code];
+document.getElementById("detail").innerHTML=`<div class=card><div class=head><h2>${c.flag} ${c.name}</h2><a class=source href="${c.policy_source_url}" target=_blank>${v(c.policy)} ↗</a></div><div class=metrics>${c.metrics.map((m,i)=>`<div class=metric><small>${m.category} · ${v(m.period)}</small><div class=big>${v(m.value)}</div><b>${m.label}</b><div class=compare>前值 ${v(m.previous)}<br>更新 ${v(m.updated_at)}<br>${m.source_mode}</div><div class=buttons><button onclick="hist('${code}',${i})">歷史</button><a href="${m.source_url}" target=_blank>來源 ↗</a></div></div>`).join("")}</div></div>`;
+}
+function hist(c,i){
+let m=D.countries[c].metrics[i],h=m.history||[];
+document.getElementById("mt").textContent=m.label;
+if(!h.length)document.getElementById("chart").innerHTML="<div class=empty>目前尚無歷史資料</div>";
+else{let a=h.map(x=>Number(x.value)),mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1;document.getElementById("chart").innerHTML=`<div class=chart>${h.map(x=>`<div class=bar title="${x.date}: ${x.value}" style="height:${45+(x.value-mn)/r*165}px"></div>`).join("")}</div>`}
+document.getElementById("mi").innerHTML=`來源：<a class=source href="${m.source_url}" target=_blank>${m.source}</a>`;
+document.getElementById("modal").classList.add("on");
+}
+function closeModal(){document.getElementById("modal").classList.remove("on")}
+fetch("data/live.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(x=>{D=x;render()}).catch(()=>document.getElementById("status").textContent="資料檔讀取失敗");
+</script>
+</body></html>

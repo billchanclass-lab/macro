@@ -1,0 +1,29 @@
+{
+  "generated_at": null,
+  "status": "waiting_for_first_refresh",
+  "countries": {},
+  "events": [
+    {
+      "date": "2026-09-17",
+      "country": "🇹🇼",
+      "title": "台灣央行理監事會",
+      "note": "政策利率與房市政策",
+      "source_url": "https://www.cbc.gov.tw/tw/cp-302-189514-82841-1.html"
+    },
+    {
+      "date": "2026-09",
+      "country": "🇺🇸",
+      "title": "FOMC Meeting",
+      "note": "Fed 利率決策與政策聲明",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    {
+      "date": "2026-09",
+      "country": "🇯🇵",
+      "title": "BOJ Monetary Policy Meeting",
+      "note": "日本央行政策決策",
+      "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+    }
+  ],
+  "news": []
+}
